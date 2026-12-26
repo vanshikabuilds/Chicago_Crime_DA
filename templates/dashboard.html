@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chicago Crime Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <h1>Chicago Crime Analytics Dashboard</h1>
+
+        <p>
+            Chicago Crime Data Analysis
+        </p>
+
+    </header>
+
+
+    <!-- =========================================
+         KPI CARDS
+    ========================================== -->
+
+    <section class="cards">
+
+        <div class="card">
+
+            <h3>Total Crimes</h3>
+
+            <p id="totalCrimes">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Arrest Rate</h3>
+
+            <p id="arrestRate">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Most Common Crime</h3>
+
+            <p id="commonCrime">
+                Loading...
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Highest Crime Year</h3>
+
+            <p id="highestYear">
+                Loading...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CHARTS - ROW 1 (Analysis Plots)
+    ========================================== -->
+
+    <section class="charts">
+
+        <div class="chart-box">
+
+            <h2>Crime Trend Over Years</h2>
+
+            <img src="{{ url_for('static', filename='plots/crime_trend_by_year.png') }}"
+                 alt="Crime Trend by Year">
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <h2>Top 10 Crime Categories</h2>
+
+            <img src="{{ url_for('static', filename='plots/top_10_crime_categories.png') }}"
+                 alt="Top 10 Crime Categories">
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <h2>Arrest Rate by Year</h2>
+
+            <img src="{{ url_for('static', filename='plots/arrest_by_year.png') }}"
+                 alt="Arrest Rate by Year">
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CHARTS - ROW 2 (Analysis Plots)
+    ========================================== -->
+
+    <section class="charts">
+
+        <div class="chart-box">
+
+            <h2>Crime Heatmap: Month vs Day of Week</h2>
+
+            <img src="{{ url_for('static', filename='plots/crime_month_day_heatmap.png') }}"
+                 alt="Crime Month Day Heatmap">
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <h2>Top 10 Community Areas</h2>
+
+            <img src="{{ url_for('static', filename='plots/top_10_communities.png') }}"
+                 alt="Top 10 Community Areas">
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <h2>Crime Intensity by Hour</h2>
+
+            <img src="{{ url_for('static', filename='plots/crime_intensity_by_hour.png') }}"
+                 alt="Crime Intensity by Hour">
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CHARTS - ROW 3 (SQL/SQLite Analysis)
+    ========================================== -->
+
+    <section class="charts">
+
+        <div class="chart-box">
+
+            <h2>SQL Top 5 Crimes</h2>
+
+            <img src="{{ url_for('static', filename='plots/sqlite_top5_crimes.png') }}"
+                 alt="SQL Top 5 Crimes">
+
+        </div>
+
+
+        <div class="chart-box">
+
+            <h2>SQLite Crime by Year</h2>
+
+            <img src="{{ url_for('static', filename='plots/sqlite_crime_by_year.png') }}"
+                 alt="SQLite Crime by Year">
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CRUD - CREATE CRIME
+    ========================================== -->
+
+    <section class="crud-section">
+
+        <h2>Crime Management (CRUD Operations)</h2>
+
+
+        <!-- ADD CRIME (POST) -->
+
+        <div class="crud-block">
+
+            <h3>Add New Crime (POST)</h3>
+
+            <datalist id="crimeTypesList">
+                <option value="THEFT">
+                <option value="PUBLIC PEACE VIOLATION">
+                <option value="VANDALISM">
+                <option value="MOTOR VEHICLE THEFT">
+                <option value="ASSAULT">
+                <option value="BATTERY">
+                <option value="WEAPONS VIOLATION">
+                <option value="NARCOTICS">
+                <option value="BURGLARY">
+                <option value="ROBBERY">
+                <option value="DECEPTIVE PRACTICE">
+                <option value="CRIMINAL TRESPASS">
+                <option value="ARSON">
+                <option value="SEX OFFENSE">
+                <option value="HOMICIDE">
+                <option value="CRIM SEXUAL ASSAULT">
+            </datalist>
+
+            <form id="addCrimeForm">
+
+                <input
+                    type="datetime-local"
+                    id="addDate"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="addPrimaryType"
+                    list="crimeTypesList"
+                    placeholder="Crime Type (Select or type)"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="addDescription"
+                    placeholder="Description (e.g. OVER $500)"
+                    required
+                >
+
+                <select id="addArrest">
+
+                    <option value="0">
+                        No Arrest
+                    </option>
+
+                    <option value="1">
+                        Arrest
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="addYear"
+                    placeholder="Year (e.g. 2023)"
+                    min="2000"
+                    required
+                >
+
+                <button type="submit">
+                    Add Crime
+                </button>
+
+            </form>
+
+            <p id="addMessage" class="crud-message"></p>
+
+        </div>
+
+
+        <!-- READ SINGLE CRIME (GET by ID) -->
+
+        <div class="crud-block">
+
+            <h3>Search Crime by ID (GET)</h3>
+
+            <form id="searchCrimeForm">
+
+                <input
+                    type="number"
+                    id="searchId"
+                    placeholder="Crime ID (starts at 10000000)"
+                    min="10000000"
+                    required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+            <div id="searchResult" class="search-result"></div>
+
+        </div>
+
+
+        <!-- UPDATE CRIME (PUT) -->
+
+        <div class="crud-block">
+
+            <h3>Update Crime (PUT)</h3>
+
+            <form id="updateCrimeForm">
+
+                <input
+                    type="number"
+                    id="updateId"
+                    placeholder="Crime ID to Update (starts at 10000000)"
+                    min="10000000"
+                    required
+                >
+
+                <input
+                    type="datetime-local"
+                    id="updateDate"
+                >
+
+                <input
+                    type="text"
+                    id="updatePrimaryType"
+                    list="crimeTypesList"
+                    placeholder="New Crime Type (Select or type)"
+                >
+
+                <input
+                    type="text"
+                    id="updateDescription"
+                    placeholder="New Description"
+                >
+
+                <select id="updateArrest">
+
+                    <option value="">
+                        -- Keep Current --
+                    </option>
+
+                    <option value="0">
+                        No Arrest
+                    </option>
+
+                    <option value="1">
+                        Arrest
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    id="updateYear"
+                    placeholder="New Year"
+                    min="2000"
+                >
+
+                <button type="submit">
+                    Update Crime
+                </button>
+
+            </form>
+
+            <p id="updateMessage" class="crud-message"></p>
+
+        </div>
+
+
+        <!-- DELETE CRIME (DELETE) -->
+
+        <div class="crud-block">
+
+            <h3>Delete Crime (DELETE)</h3>
+
+            <form id="deleteCrimeForm">
+
+                <input
+                    type="number"
+                    id="deleteId"
+                    placeholder="Crime ID to Delete (starts at 10000000)"
+                    min="10000000"
+                    required
+                >
+
+                <button type="submit" class="btn-delete">
+                    Delete Crime
+                </button>
+
+            </form>
+
+            <p id="deleteMessage" class="crud-message"></p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         OUR JAVASCRIPT
+    ========================================== -->
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>
